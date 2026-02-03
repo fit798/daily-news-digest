@@ -10,6 +10,7 @@ from datetime import datetime
 from googletrans import Translator
 
 CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'news_config.json')
+EXAMPLE_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'news_config.example.json')
 
 DEFAULT_CONFIG = {
     "feeds": [
@@ -28,8 +29,19 @@ DEFAULT_CONFIG = {
 
 def load_config():
     if not os.path.exists(CONFIG_FILE):
+        # Try to load from example config first if it exists
+        if os.path.exists(EXAMPLE_CONFIG_FILE):
+            try:
+                with open(EXAMPLE_CONFIG_FILE, 'r') as f:
+                    config = json.load(f)
+                save_config(config)
+                return config
+            except Exception:
+                pass # Fallback to default if example is broken
+        
         save_config(DEFAULT_CONFIG)
         return DEFAULT_CONFIG
+
     with open(CONFIG_FILE, 'r') as f:
         config = json.load(f)
         # Merge with default config to ensure new keys exist
