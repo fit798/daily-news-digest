@@ -1,0 +1,26 @@
+{
+    "feeds": [
+        "https://36kr.com/feed",
+        "https://www.tmtpost.com/rss",
+        "https://www.jiqizhixin.com/rss",
+        "https://www.qbitai.com/feed",
+        "https://www.leiphone.com/feed/categoryRss/name/ai",
+        "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "https://openai.com/news/rss.xml",
+        "https://blogs.nvidia.com/feed/",
+        "https://sebastianraschka.com/rss_feed.xml",
+        "https://feeds.simplecast.com/Hb_IuXOo",
+        "https://juejin.cn/rss",
+        "https://www.huxiu.com/rss/0.xml",
+        "https://blog.google/technology/ai/rss/",
+        "https://www.producthunt.com/feed"
+    ],
+    "limit": 5,
+    "translation": {
+        "provider": "baidu",
+        "baidu": {
+            "appid": "YOUR_BAIDU_APPID",
+            "secret_key": "YOUR_BAIDU_SECRET_KEY"
+        }
+    }
+}
